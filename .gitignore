@@ -1,0 +1,19 @@
+# PlatformIO compiled files and local data
+.pio/
+.vscode/
+
+# Unit Testing
+test/
+
+# Python virtual environments (if using any)
+.venv/
+venv/
+
+# Binary files
+**/*.bin
+**/*.elf
+**/*.hex
+
+# Compiled Object files
+**/*.o
+**/*.d
