@@ -1,0 +1,74 @@
+================================================================================
+  HC-SR04 ULTRASONIC SENSOR → ESP32 (full wiring + voltage divider on Echo)
+  Default GPIO: Trig = 19, Echo = 18 (see src/hcsr04_ultrasonic.h)
+================================================================================
+
+  HC-SR04 (front: metal cans; back: 4 pins)
+
+    Pin order on board (typical, left→right when pins at bottom, cans on top):
+
+      VCC    Trig    Echo    GND
+
+  ──────────────────────────────────────────────────────────────────────────
+  CONNECTION TABLE
+  ──────────────────────────────────────────────────────────────────────────
+
+    HC-SR04          Wire to
+    -------          ------------------------------------------------------
+    VCC              ESP32  5V  or  VIN  (5 V rail when USB/external supplies board)
+    GND              ESP32  GND
+    Trig             ESP32  GPIO 19  (direct — 3.3 V trigger pulse is OK)
+    Echo             See divider below — NOT straight to GPIO
+
+  Divider (5 V Echo → ~3.3 V for ESP32):
+
+    Echo (sensor) ──[ R1 = 1 kΩ ]──●── ESP32 GPIO 18
+                                  │
+                                 [ R2 = 2 kΩ ]
+                                  │
+                                 GND  (same GND as sensor GND + ESP32 GND)
+
+  ──────────────────────────────────────────────────────────────────────────
+  SCHEMATIC (all GND is one net)
+  ──────────────────────────────────────────────────────────────────────────
+
+         +5V rail (VIN/5V)
+              │
+              ├──────────────────────────────► HC-SR04 VCC
+              │
+         ┌────┴────────────────────────────────────────────┐
+         │                    HC-SR04                     │
+         │  VCC  Trig  Echo  GND                          │
+         └───┬─────┬─────┬─────┬──────────────────────────┘
+             │     │     │     │
+             │     │     │     └──────────────────────────┐
+             │     │     │                                │
+             │     │     │     ┌── R1 (1k) ──┐              │
+             │     │     └─────┤             ├──► GPIO 18   │
+             │     │           └── R2 (2k) ─┴──► GND ◄──────┘
+             │     │                    ▲
+             │     │                    └── same GND as ESP32 + sensor
+             │     │
+             │     └──────────────────────────► GPIO 19 (Trig)
+             │
+        (5V continues only to VCC; GND net ties sensor + ESP32 + R2)
+
+  ESP32 DevKit (common pins):
+
+    VIN or 5V  ──►  HC-SR04 VCC
+    GND        ──►  HC-SR04 GND, and bottom of R2
+    GPIO 19    ──►  HC-SR04 Trig
+    GPIO 18    ──►  junction between R1 / R2 (NOT the Echo pin directly)
+
+  ──────────────────────────────────────────────────────────────────────────
+  PARTS
+  ──────────────────────────────────────────────────────────────────────────
+
+    HC-SR04 × 1
+    Resistor 1 kΩ × 1   (Echo → junction)
+    Resistor 2 kΩ × 1   (junction → GND)
+    Breadboard + jumper wires (or soldered equivalent)
+
+  Alternatives: 10 kΩ + 20 kΩ gives same ratio; logic level shifter 5V→3.3V.
+
+================================================================================
