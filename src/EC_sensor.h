@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 // ── Pin & ADC ─────────────────────────────────────────────────────────────────
-#define EC_PIN                  33
+#define EC_PIN                  34
 #define EC_ADC_RES              4096.0f
 #define EC_VREF_MV              3300.0f
 

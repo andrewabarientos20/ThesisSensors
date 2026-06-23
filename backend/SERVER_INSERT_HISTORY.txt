@@ -1,0 +1,4 @@
+Deploy `smart_prawn_parameters.php` on your HTTP host. POST does INSERT only (append new rows).
+
+Configure DB via environment variables SMARTPRAWN_DB_HOST, SMARTPRAWN_DB_NAME,
+SMARTPRAWN_DB_USER, SMARTPRAWN_DB_PASS, SMARTPRAWN_DB_TABLE — or edit the defaults inside the PHP file.

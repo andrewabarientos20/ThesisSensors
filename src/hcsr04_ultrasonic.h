@@ -29,7 +29,7 @@
  *       damage the ESP32.
  *
  *   Pins 19 (Trig) / 18 (Echo); pH UART2 uses 16–17; temp DS18B20=4; servo=25;
- *   motor=26/27, EC=33, I2C=21/22. Override via build_flags if needed.
+ *   motor=26/27, EC=34, I2C=21/22. Override via build_flags if needed.
  *
  * ── API ─────────────────────────────────────────────────────────────────────
  *   hcsr04_init()              — call once from setup().
@@ -64,6 +64,11 @@
 #endif
 #ifndef HCSR04_CM_OFFSET
 #define HCSR04_CM_OFFSET 0.0f
+#endif
+
+/** Inches from tank bottom to sensor — water depth (in) = this − measured air gap (in). Override in platformio.ini if needed. */
+#ifndef HCSR04_SENSOR_HEIGHT_INCHES
+#define HCSR04_SENSOR_HEIGHT_INCHES  35.0f
 #endif
 /** Subtract this many µs from measured echo (rarely needed; default 0). */
 #ifndef HCSR04_ECHO_OFFSET_US
